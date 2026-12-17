@@ -126,7 +126,12 @@
       }
     };
 
-    // Discreet 5-tap trigger on copyright text (no visible admin button for visitors)
+    var adminBtn = document.getElementById('open-admin-btn');
+    if (adminBtn) {
+      adminBtn.addEventListener('click', openIfAvailable);
+    }
+
+    // Discreet 5-tap trigger on copyright text (backup shortcut)
     var copyEl = document.getElementById('footer-copy');
     if (copyEl) {
       var tapCount = 0;

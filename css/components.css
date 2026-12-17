@@ -47,6 +47,26 @@
 .btn--ghost:hover { color: var(--ink-primary); background: var(--bg-subtle); border-color: var(--border-strong); }
 .btn--sm { padding: 7px 13px; font-size: 0.84rem; }
 
+.btn--admin-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-canvas);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: all var(--duration-fast) var(--ease-editorial);
+}
+.btn--admin-trigger:hover {
+  color: var(--accent-blue);
+  border-color: var(--accent-blue);
+  background: var(--accent-blue-soft);
+}
+
 /* Hero Badges, Copy & Multi-Tone KPI Cards */
 .availability-pill {
   display: inline-flex;

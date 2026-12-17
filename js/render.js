@@ -250,9 +250,9 @@
 
   function renderFooter(data) {
     var copyEl = document.getElementById('footer-copy');
-    var editBtn = document.getElementById('open-editor-btn');
+    var adminBtn = document.getElementById('open-admin-btn');
     if (copyEl) copyEl.textContent = '© 2026 ' + ((data.profile && data.profile.name) || 'Phạm Anh Tuấn') + ' · Hà Nội, Việt Nam';
-    if (editBtn && App.state.isVlanceMode && !App.state.isEditParam) editBtn.remove();
+    if (adminBtn && App.state.isVlanceMode && !App.state.isEditParam) adminBtn.remove();
   }
 
   function renderAll(data) {
