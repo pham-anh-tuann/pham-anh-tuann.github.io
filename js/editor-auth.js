@@ -8,12 +8,14 @@
 
   var App = (global.PortfolioApp = global.PortfolioApp || {});
   var SESSION_KEY = 'pat_admin_unlocked_v1';
+  var LOCK_KEY = 'pat_admin_lockout_v1';
   var DEFAULT_HASH = '8ea1c5b22caba9199af6aee1e72db2a5ad17d354952b3efa053e4607e9ab208e';
   var MAX_ATTEMPTS = 5;
-  var LOCKOUT_MS = 30000;
+  var LOCKOUT_MS = 60000;
 
   var failedAttempts = 0;
   var lockoutUntil = 0;
+  try { lockoutUntil = Number(global.localStorage.getItem(LOCK_KEY)) || 0; } catch (e) {}
   var modalEl = null;
   var pendingCallback = null;
 
@@ -174,7 +176,11 @@
       sha256Hex(raw).then(function (digest) {
         if (digest === getActiveHash()) {
           failedAttempts = 0;
-          try { global.sessionStorage.setItem(SESSION_KEY, digest); } catch (err) {}
+          lockoutUntil = 0;
+          try {
+            global.localStorage.removeItem(LOCK_KEY);
+            global.sessionStorage.setItem(SESSION_KEY, digest);
+          } catch (err) {}
           var cb = pendingCallback;
           input.value = '';
           errEl.hidden = true;
@@ -184,8 +190,9 @@
           failedAttempts += 1;
           if (failedAttempts >= MAX_ATTEMPTS) {
             lockoutUntil = Date.now() + LOCKOUT_MS;
+            try { global.localStorage.setItem(LOCK_KEY, String(lockoutUntil)); } catch (err) {}
             failedAttempts = 0;
-            errEl.textContent = 'Sai 5 lần liên tiếp. Tạm khóa 30 giây để bảo vệ.';
+            errEl.textContent = 'Sai 5 lần liên tiếp. Tạm khóa 60 giây (kể cả khi tải lại trang).';
           } else {
             errEl.textContent = 'Mật khẩu chưa đúng (còn ' + (MAX_ATTEMPTS - failedAttempts) + ' lần thử).';
           }
