@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phạm Anh Tuấn — Portfolio</title>
+  <meta
+    name="description"
+    content="Hồ sơ năng lực cá nhân của Phạm Anh Tuấn — Lập trình viên Full-Stack & Backend (PHP / Node.js) tại Hà Nội."
+  >
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D7A72'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23FFFFFF'%3EAT%3C/text%3E%3C/svg%3E"
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/modals.css">
+  <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#hero" aria-label="Trang chủ Phạm Anh Tuấn">
+        <span class="brand-mark" id="brand-mark">AT</span>
+        <span class="brand-text" id="brand-name">Phạm Anh Tuấn</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Điều hướng chính">
+        <a class="nav-link is-active" href="#about">Giới thiệu</a>
+        <a class="nav-link" href="#projects">Dự án</a>
+        <a class="nav-link" href="#skills">Kỹ năng</a>
+        <a class="nav-link" href="#education">Học vấn</a>
+        <a class="nav-link" href="#contact">Liên hệ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--primary btn--sm header-cta" id="header-cta" href="#contact">Liên hệ</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Mở menu điều hướng"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Điều hướng di động" aria-hidden="true">
+    <div class="mobile-nav-list">
+      <a class="nav-link" href="#about">Giới thiệu</a>
+      <a class="nav-link" href="#projects">Dự án</a>
+      <a class="nav-link" href="#skills">Kỹ năng</a>
+      <a class="nav-link" href="#education">Học vấn</a>
+      <a class="nav-link" href="#contact">Liên hệ</a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="hero-section" id="hero" aria-label="Giới thiệu tổng quan">
+      <div class="container hero-grid">
+        <div class="hero-content" id="hero-content-mount"></div>
+        <div class="hero-visual" id="hero-gallery-mount"></div>
+      </div>
+    </section>
+
+    <section class="section section--band reveal" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Về tôi</span>
+          <h2 class="section-title" id="about-heading">Tư duy kỹ thuật thực tế &amp; chỉn chu trong từng chi tiết</h2>
+        </div>
+        <div class="about-grid" id="about-mount"></div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="section-kicker">Dự án tiêu biểu</span>
+            <h2 class="section-title" id="projects-heading">Các sản phẩm đã triển khai thực tế</h2>
+            <p class="section-lead">
+              Mỗi dự án dưới đây đều có đường dẫn trực tiếp, video thuyết minh hoặc bản chạy thử để nhà tuyển dụng và khách hàng kiểm chứng ngay.
+            </p>
+          </div>
+          <div class="filter-bar" id="project-filters-mount" role="group" aria-label="Lọc dự án theo nhóm"></div>
+        </div>
+        <div class="projects-grid" id="projects-mount"></div>
+      </div>
+    </section>
+
+    <section class="section section--band reveal" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Năng lực kỹ thuật</span>
+          <h2 class="section-title" id="skills-heading">Công nghệ sử dụng thường xuyên</h2>
+          <p class="section-lead">
+            Nhóm kỹ năng cốt lõi gắn liền với các dự án Web Full-Stack, Backend API và Ứng dụng AI.
+          </p>
+        </div>
+        <div class="arch-blueprint" id="arch-blueprint-mount" aria-label="Sơ đồ kiến trúc kỹ thuật 4 tầng"></div>
+        <div class="skills-grid" id="skills-mount"></div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="education" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Học vấn &amp; Thành tích</span>
+          <h2 class="section-title" id="education-heading">Nền tảng học thuật tại Đại học FBU</h2>
+        </div>
+        <div class="education-grid" id="education-mount"></div>
+      </div>
+    </section>
+
+    <section class="section section--band reveal" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-grid">
+        <div>
+          <span class="section-kicker">Kết nối</span>
+          <h2 class="section-title" id="contact-heading">Trao đổi cơ hội hợp tác &amp; tuyển dụng</h2>
+          <p class="section-lead">
+            Tôi luôn sẵn sàng lắng nghe các cơ hội vị trí Backend / Full-Stack (PHP, Node.js) cũng như dự án xây dựng website doanh nghiệp và hệ thống quản lý.
+          </p>
+        </div>
+        <div id="contact-mount"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" id="footer-copy">© 2026 Phạm Anh Tuấn · Hà Nội, Việt Nam</p>
+      <div class="footer-links">
+        <a href="#hero">Đầu trang</a>
+        <a href="#projects">Dự án</a>
+        <a href="#contact">Liên hệ</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Media Modal (YouTube & Appetize) -->
+  <div class="modal-backdrop" id="media-modal" role="dialog" aria-modal="true" aria-labelledby="media-modal-title" aria-hidden="true">
+    <div class="modal-dialog" id="media-modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="media-modal-title">Xem demo</h3>
+        <div class="modal-header-actions">
+          <a class="btn btn--secondary btn--sm" id="media-modal-external" href="#" target="_blank" rel="noopener noreferrer">Mở tab mới ↗</a>
+          <button type="button" class="modal-close" data-modal-close aria-label="Đóng hộp thoại">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="media-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Photo Lightbox -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Xem ảnh toàn màn hình" aria-hidden="true">
+    <div class="lightbox-box">
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <div class="modal-header-actions">
+          <span class="numeral" id="lightbox-counter">1 / 3</span>
+          <button type="button" class="gallery-icon-btn" data-lightbox-prev aria-label="Ảnh trước">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="gallery-icon-btn" data-lightbox-next aria-label="Ảnh tiếp theo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button type="button" class="gallery-icon-btn" data-lightbox-close aria-label="Đóng ảnh phóng to">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner Auth Modal & Visual Editor Mount (lazily populated only when triggered) -->
+  <div id="admin-auth-mount"></div>
+  <div id="editor-drawer-mount"></div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data/portfolio-data.js" defer></script>
+  <script src="js/state.js" defer></script>
+  <script src="js/modals.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/render.js" defer></script>
+  <script src="js/editor-auth.js" defer></script>
+  <script src="js/editor-utils.js" defer></script>
+  <script src="js/editor-tabs.js" defer></script>
+  <script src="js/editor.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
